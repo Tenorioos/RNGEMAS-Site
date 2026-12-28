@@ -1,0 +1,13 @@
+Sample    : Areia simulada
+Date       : 2026-12-28 05:00:00
+
+Quantitative Result
+--------------------------------------------------------------------------------
+Analyte                  Result          Std.Dev. Proc.-Calc. Line    Int.(cps/uA)
+--------------------------------------------------------------------------------
+SiO2                    81.420 %         ( 0.090) Quan-FP    SiKa      31.2000
+Al2O3                    9.860 %         ( 0.050) Quan-FP    AlKa       1.9000
+Fe2O3                    3.240 %         ( 0.010) Quan-FP    FeKa      22.4000
+Zr                     610.000 ppm       ( 9.000) Quan-FP    ZrKa       4.2000
+Au                       0.005 %         ( 0.001) Quan-FP    AuLa       0.3900
+As                       0.001 %         ( 0.001) Quan-FP    AsKa       0.0600

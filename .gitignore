@@ -1,0 +1,9 @@
+# nunca publicar: códigos dos laudos, QR codes e dados de clientes
+privado/*
+!privado/LEIA-ME.txt
+*PRIVADO*
+*.pdf
+.env
+__pycache__/
+FRX-EDX-720/
+.DS_Store
