@@ -1,7 +1,7 @@
-/* Visual de joalheria: marfim, tipografia fina, verde-esmeralda e ouro só nos detalhes. */
+/* Visual de joalheria: marfim, tipografia fina, ametista e ouro só nos detalhes. */
 :root {
   color-scheme: light dark;
-  --em: #0b6b4c;
+  --em: #4b2479;
   --deep: #04291f;
   --bg: light-dark(#f8f5ef, #11100e);
   --paper: light-dark(#fffdf9, #1a1916);
@@ -10,7 +10,7 @@
   --soft: light-dark(#6b6458, #aaa397);
   --line: light-dark(#e3dbcb, #36332d);
   --gold: light-dark(#8a6c3a, #cdb07a);
-  --accent: light-dark(#0b6b4c, #6cc7a1);
+  --accent: light-dark(#5b2d8e, #bfa3ec);
   --bad: light-dark(#a32020, #ff9a90);
   --serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
   --sans: Figtree, "Segoe UI", system-ui, sans-serif;
@@ -204,19 +204,55 @@ a {
 .topo nav a:hover {
   color: var(--ink);
 }
-.gema {
-  display: block;
-  height: 130px;
-  margin: clamp(36px, 6vw, 72px) auto 0;
-  overflow: visible;
-  filter: drop-shadow(0 8px 6px #04291f2e);
+/* Abertura em duas colunas: texto e a foto da ametista */
+.palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 88px) clamp(64px, 8vw, 112px);
+  text-align: left;
 }
-.abre {
-  padding-block: 28px clamp(64px, 8vw, 112px);
+.foto-gema {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 470px);
+}
+.foto-gema img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 70px -40px #2a1a4466;
+}
+.foto-gema figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font: 400 20px var(--serif);
+  color: var(--soft);
+}
+.foto-gema figcaption em {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .palco {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  .foto-gema {
+    order: -1;
+    width: min(100%, 340px);
+  }
+  .abre > * {
+    margin-inline: auto;
+  }
 }
 .abre > * {
-  max-width: 640px;
-  margin-inline: auto;
+  max-width: 600px;
 }
 h1 {
   font-size: clamp(42px, 6.4vw, 76px);
@@ -323,9 +359,6 @@ h1 {
   .topo nav a {
     letter-spacing: 0.12em;
     font-size: 11px;
-  }
-  .gema {
-    height: 100px;
   }
   .painel {
     grid-template-columns: minmax(0, 1fr);

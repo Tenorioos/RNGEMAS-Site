@@ -32,4 +32,4 @@ Site estático em português do Brasil que lê o `.txt` do Shimadzu EDX-720 e ge
 - Não apresente teor de ouro por FRX como definitivo.
 
 ## Visual
-Joalheria minimalista: fundo marfim (#f8f5ef; escuro #11100e), tinta quase preta, verde-esmeralda (#0b6b4c) e ouro (#8a6c3a) só em detalhes. Títulos em Cormorant Garamond fina, texto em Figtree, rótulos pequenos em caixa alta espaçada, botões retos. Cores em variáveis no topo de `estilo.css`. Precisa funcionar em 360 px, no modo claro e no escuro.
+Joalheria minimalista: fundo marfim (#f8f5ef; escuro #11100e), tinta quase preta, roxo-ametista (#5b2d8e; escuro #bfa3ec) e ouro (#8a6c3a) só em detalhes. A abertura mostra a foto `site/img/ametista.jpg`, a primeira gema da NR Gems. Títulos em Cormorant Garamond fina, texto em Figtree, rótulos pequenos em caixa alta espaçada, botões retos. Cores em variáveis no topo de `estilo.css`. Precisa funcionar em 360 px, no modo claro e no escuro.

@@ -5,7 +5,7 @@
     <title>XRF Analytics</title>
     <meta
       name="claude:search"
-      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos por código e oferece os códigos Python. Visual verde-esmeralda com uma gema lapidada."
+      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos por código e oferece os códigos Python. Visual de joalheria em marfim, com a foto de uma ametista lapidada."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link
@@ -23,122 +23,16 @@
             <a href="#resultado">Gráfico</a><a href="#verificar">Verificar laudo</a>
           </nav>
         </div>
-        <svg class="gema" viewBox="-310 -390 620 780" aria-hidden="true">
-          <defs>
-            <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#58c99b" />
-              <stop offset="1" stop-color="#06573f" />
-            </linearGradient>
-          </defs>
-          <g transform="rotate(14)">
-            <path d="M-204 -380 L49 -380 L-42 -336 L-176 -336 Z" fill="#7ddbb4" />
-            <path d="M49 -380 L204 -380 L176 -336 L-42 -336 Z" fill="#47bf8f" />
-            <path d="M204 -380 L240 -344 L227 -285 L176 -336 Z" fill="#10815b" />
-            <path d="M240 -344 L300 -284 L258 -254 L227 -285 Z" fill="#0b6a4b" />
-            <path d="M300 -284 L300 68 L258 -61 L258 -254 Z" fill="#085d42" />
-            <path d="M300 68 L300 284 L258 254 L258 -61 Z" fill="#064d37" />
-            <path d="M300 284 L264 320 L207 305 L258 254 Z" fill="#043628" />
-            <path d="M264 320 L204 380 L176 336 L207 305 Z" fill="#032c21" />
-            <path d="M204 380 L-49 380 L42 336 L176 336 Z" fill="#064d37" />
-            <path d="M-49 380 L-204 380 L-176 336 L42 336 Z" fill="#053d2c" />
-            <path d="M-204 380 L-240 344 L-227 285 L-176 336 Z" fill="#0f7b56" />
-            <path d="M-240 344 L-300 284 L-258 254 L-227 285 Z" fill="#096447" />
-            <path d="M-300 284 L-300 -68 L-258 61 L-258 254 Z" fill="#16986a" />
-            <path d="M-300 -68 L-300 -284 L-258 -254 L-258 61 Z" fill="#10815a" />
-            <path d="M-300 -284 L-264 -320 L-207 -305 L-258 -254 Z" fill="#72d8ad" />
-            <path d="M-264 -320 L-204 -380 L-176 -336 L-207 -305 Z" fill="#41ba8b" />
-            <path d="M-176 -336 L-42 -336 L35 -290 L-146 -290 Z" fill="#27a677" />
-            <path d="M-42 -336 L176 -336 L146 -290 L35 -290 Z" fill="#138b61" />
-            <path d="M176 -336 L227 -285 L172 -264 L146 -290 Z" fill="#2aa879" />
-            <path d="M227 -285 L258 -254 L214 -222 L172 -264 Z" fill="#138d62" />
-            <path d="M258 -254 L258 -61 L214 53 L214 -222 Z" fill="#064733" />
-            <path d="M258 -61 L258 254 L214 222 L214 53 Z" fill="#043728" />
-            <path d="M258 254 L207 305 L188 248 L214 222 Z" fill="#064c37" />
-            <path d="M207 305 L176 336 L146 290 L188 248 Z" fill="#053c2c" />
-            <path d="M176 336 L42 336 L-35 290 L146 290 Z" fill="#043a2a" />
-            <path d="M42 336 L-176 336 L-146 290 L-35 290 Z" fill="#032c21" />
-            <path d="M-176 336 L-227 285 L-172 264 L-146 290 Z" fill="#0d7451" />
-            <path d="M-227 285 L-258 254 L-214 222 L-172 264 Z" fill="#085e42" />
-            <path d="M-258 254 L-258 61 L-214 -53 L-214 222 Z" fill="#51c797" />
-            <path d="M-258 61 L-258 -254 L-214 -222 L-214 -53 Z" fill="#2aa87a" />
-            <path d="M-258 -254 L-207 -305 L-188 -248 L-214 -222 Z" fill="#33b081" />
-            <path d="M-207 -305 L-176 -336 L-146 -290 L-188 -248 Z" fill="#159366" />
-            <path d="M-146 -290 L35 -290 L-28 -240 L-116 -240 Z" fill="#8be0bc" />
-            <path d="M35 -290 L146 -290 L116 -240 L-28 -240 Z" fill="#4ec495" />
-            <path d="M146 -290 L172 -264 L148 -208 L116 -240 Z" fill="#0e7854" />
-            <path d="M172 -264 L214 -222 L168 -188 L148 -208 Z" fill="#086145" />
-            <path d="M214 -222 L214 53 L168 -45 L168 -188 Z" fill="#0b6d4d" />
-            <path d="M214 53 L214 222 L168 188 L168 -45 Z" fill="#07593f" />
-            <path d="M214 222 L188 248 L136 220 L168 188 Z" fill="#043628" />
-            <path d="M188 248 L146 290 L116 240 L136 220 Z" fill="#032c21" />
-            <path d="M146 290 L-35 290 L28 240 L116 240 Z" fill="#07573e" />
-            <path d="M-35 290 L-146 290 L-116 240 L28 240 Z" fill="#064733" />
-            <path d="M-146 290 L-172 264 L-148 208 L-116 240 Z" fill="#07553d" />
-            <path d="M-172 264 L-214 222 L-168 188 L-148 208 Z" fill="#054532" />
-            <path d="M-214 222 L-214 -53 L-168 45 L-168 188 Z" fill="#20a072" />
-            <path d="M-214 -53 L-214 -222 L-168 -188 L-168 45 Z" fill="#12875e" />
-            <path d="M-214 -222 L-188 -248 L-136 -220 L-168 -188 Z" fill="#b1edd2" />
-            <path d="M-188 -248 L-146 -290 L-116 -240 L-136 -220 Z" fill="#66d4a6" />
-            <clipPath id="mesa">
-              <path
-                d="M-116 -240 L116 -240 L168 -188 L168 188 L116 240 L-116 240 L-168 188 L-168 -188 Z"
-              />
-            </clipPath>
-            <path
-              d="M-116 -240 L116 -240 L168 -188 L168 188 L116 240 L-116 240 L-168 188 L-168 -188 Z"
-              fill="url(#gm)"
+        <div class="palco">
+          <figure class="foto-gema">
+            <img
+              src="img/ametista.jpg"
+              width="730"
+              height="730"
+              alt="Ametista lapidada em formato trilhão, a primeira gema da NR Gems"
             />
-            <g clip-path="url(#mesa)">
-              <path d="M-168 -240 L-20 -240 L-110 -40 L-168 20 Z" fill="#c9f7e2" opacity="0.55" />
-              <path d="M-20 -240 L60 -240 L-60 60 L-110 -40 Z" fill="#4fc596" opacity="0.55" />
-              <path d="M60 -240 L168 -188 L168 -60 L40 -90 Z" fill="#0a6a4b" opacity="0.7" />
-              <path d="M-60 60 L40 -90 L168 -60 L90 110 Z" fill="#1c9d6e" opacity="0.6" />
-              <path
-                d="M-168 20 L-110 -40 L-60 60 L-120 240 L-168 240 Z"
-                fill="#075039"
-                opacity="0.75"
-              />
-              <path d="M-120 240 L-60 60 L90 110 L20 240 Z" fill="#0d7a57" opacity="0.7" />
-              <path d="M90 110 L168 -60 L168 120 L110 240 L20 240 Z" fill="#5fd0a2" opacity="0.5" />
-            </g>
-            <path
-              d="M-204 -380 L204 -380 L300 -284 L300 284 L204 380 L-204 380 L-300 284 L-300 -284 Z"
-              fill="none"
-              stroke="#e6fff4"
-              stroke-opacity=".38"
-              stroke-width="1.4"
-            />
-            <path
-              d="M-176 -336 L176 -336 L258 -254 L258 254 L176 336 L-176 336 L-258 254 L-258 -254 Z"
-              fill="none"
-              stroke="#e6fff4"
-              stroke-opacity=".38"
-              stroke-width="1.4"
-            />
-            <path
-              d="M-146 -290 L146 -290 L214 -222 L214 222 L146 290 L-146 290 L-214 222 L-214 -222 Z"
-              fill="none"
-              stroke="#e6fff4"
-              stroke-opacity=".38"
-              stroke-width="1.4"
-            />
-            <path
-              d="M-116 -240 L116 -240 L168 -188 L168 188 L116 240 L-116 240 L-168 188 L-168 -188 Z"
-              fill="none"
-              stroke="#e6fff4"
-              stroke-opacity=".38"
-              stroke-width="1.4"
-            />
-            <path d="M-204 -380 L-116 -240" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M204 -380 L116 -240" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M300 -284 L168 -188" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M300 284 L168 188" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M204 380 L116 240" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M-204 380 L-116 240" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M-300 284 L-168 188" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-            <path d="M-300 -284 L-168 -188" stroke="#e6fff4" stroke-opacity=".3" stroke-width="1.2" />
-          </g>
-        </svg>
+            <figcaption><em>Ametista</em> · onde tudo começou</figcaption>
+          </figure>
         <div class="abre" id="a-graf">
           <span class="eyebrow">Fluorescência de raios X</span>
           <h1>A composição da sua <em>amostra</em> em um gráfico</h1>
@@ -194,6 +88,7 @@
           <p class="ex">
             Quer testar? <a href="#laudo-FPU8-8LCM-MHYY">Abra o laudo de exemplo</a>.
           </p>
+        </div>
         </div>
       </div>
     </section>

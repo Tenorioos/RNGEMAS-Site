@@ -123,8 +123,8 @@ function desenhar() {
     fr = Math.max(13, Math.min(28, s / (mx * 0.6))),
     b = Math.min(s * 0.62, 150),
     g = x.createLinearGradient(0, y0, 0, y1);
-  g.addColorStop(0, "#1c9d6e");
-  g.addColorStop(1, "#0b6b4c");
+  g.addColorStop(0, "#8a5cc7");
+  g.addColorStop(1, "#4b2479");
   it.forEach((d, i) => {
     const cx = L + (i + 0.5) * s,
       h = Math.max(4, y1 - Y(val(d)));
