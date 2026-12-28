@@ -105,7 +105,7 @@ function rota() {
   $("a-graf").hidden = v;
   $("a-ver").hidden = $("s-ver").hidden = !v;
   $("resultado").hidden = v || !R;
-  $("fatos").hidden = $("codigos").hidden = v;
+  $("fatos").hidden = v;
   if (/^laudo-/i.test(h)) {
     E.cod = h.slice(6).toUpperCase();
     $("cod").value = E.cod;

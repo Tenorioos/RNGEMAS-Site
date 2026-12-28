@@ -1,12 +1,12 @@
 # RNGEMAS-Site (XRF Analytics)
 
-Site estático em português do Brasil que lê o `.txt` do Shimadzu EDX-720 e gera o gráfico de composição química (FRX), oferece os códigos em Python e verifica a autenticidade de laudos. Hospedado no Render, a partir do repositório https://github.com/Tenorioos/RNGEMAS-Site. Responda sempre em português do Brasil.
+Site estático em português do Brasil que lê o `.txt` do Shimadzu EDX-720 e gera o gráfico de composição química (FRX) e verifica a autenticidade de laudos. Hospedado no Render, a partir do repositório https://github.com/Tenorioos/RNGEMAS-Site. Responda sempre em português do Brasil.
 
 ## Estrutura
 - `site/`: única pasta publicada. HTML, CSS e JavaScript puros, sem build nem framework.
-  - `js/leitura.js`: lê o .txt. `js/grafico.js`: estado e desenho em canvas. `js/codigos.js`: lista de códigos. `js/verificacao.js`: laudos. `js/app.js`: eventos e navegação. São scripts comuns que dividem o escopo global; a ordem no `index.html` importa.
-  - `codigos/`: scripts Python oferecidos para download. Tudo aqui é público.
+  - `js/leitura.js`: lê o .txt. `js/grafico.js`: estado e desenho em canvas. `js/verificacao.js`: laudos. `js/app.js`: eventos e navegação. São scripts comuns que dividem o escopo global; a ordem no `index.html` importa.
   - `registros.json`: laudos cifrados. Só o `registrar_laudo.py` deve alterar.
+- `codigos/`: scripts Python do TenorioXRF. Saíram do site em 28/12/2026 e não são publicados.
 - `ferramentas/registrar_laudo.py`: registra, vincula PDF e cancela laudos.
 - `privado/`: códigos e QR codes dos laudos. Ignorada pelo Git.
 - `referencia/`: script original, só para consulta. Descarta linhas em ppm e óxidos com número; não reaproveite a expressão regular dele.
@@ -32,4 +32,4 @@ Site estático em português do Brasil que lê o `.txt` do Shimadzu EDX-720 e ge
 - Não apresente teor de ouro por FRX como definitivo.
 
 ## Visual
-Verde-esmeralda (#0b6b4c, fundo #04291f), títulos em Marcellus, texto em Figtree. Precisa funcionar em 360 px, no modo claro e no escuro.
+Joalheria minimalista: fundo marfim (#f8f5ef; escuro #11100e), tinta quase preta, verde-esmeralda (#0b6b4c) e ouro (#8a6c3a) só em detalhes. Títulos em Cormorant Garamond fina, texto em Figtree, rótulos pequenos em caixa alta espaçada, botões retos. Cores em variáveis no topo de `estilo.css`. Precisa funcionar em 360 px, no modo claro e no escuro.

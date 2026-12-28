@@ -1,6 +1,6 @@
 # RNGEMAS-Site
 
-Gráfico de composição química por FRX (Shimadzu EDX-720), códigos em Python e verificação de laudos.
+Gráfico de composição química por FRX (Shimadzu EDX-720) e verificação de laudos. Site no ar: https://rngemas-site.onrender.com
 
 ## Ver no computador
 ```
