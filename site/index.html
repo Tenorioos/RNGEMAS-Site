@@ -5,24 +5,30 @@
     <title>XRF Analytics</title>
     <meta
       name="claude:search"
-      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos pelo número e pela data e oferece os códigos Python. Visual de joalheria em marfim, com a foto de uma ametista lapidada."
+      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos pelo número e pela data. Visual da NR Gems em preto e branco, com a foto de uma ametista lapidada."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Figtree:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="css/estilo.css" />
   </head>
   <body>
+    <header class="barra">
+      <div class="w topo">
+        <a href="#" class="marca"
+          ><img id="logo" alt="NR Gems" src="img/logo-nr-gems.png" /><span
+            >Análises físico-químicas</span
+          ></a
+        >
+        <nav>
+          <a href="#resultado">Gráfico FRX</a><a href="#verificar">Verificar laudo</a>
+        </nav>
+      </div>
+    </header>
     <section class="hero" id="inicio">
       <div class="w">
-        <div class="topo">
-          <img id="logo" alt="NR Gems" src="img/logo-nr-gems.png" /><b>XRF Analytics</b>
-          <nav>
-            <a href="#resultado">Gráfico</a><a href="#verificar">Verificar laudo</a>
-          </nav>
-        </div>
         <div class="palco">
           <figure class="foto-gema">
             <img
@@ -31,12 +37,14 @@
               height="730"
               alt="Ametista lapidada em formato trilhão, a primeira gema da NR Gems"
             />
-            <figcaption><em>Ametista</em> · onde tudo começou</figcaption>
+            <figcaption>Ametista, lapidação trilhão. Foi com ela que a NR Gems começou.</figcaption>
           </figure>
         <div class="abre" id="a-graf">
-          <span class="eyebrow">Fluorescência de raios X</span>
-          <h1>A composição da sua <em>amostra</em> em um gráfico</h1>
-          <p>Arraste o TXT do EDX-720 e a foto da peça. O gráfico fica pronto na hora.</p>
+          <h1>Gráfico de composição química por FRX</h1>
+          <p>
+            Envie o arquivo .txt gerado pelo Shimadzu EDX-720 e, se quiser, a foto da amostra. O
+            gráfico sai pronto para o laudo, em porcentagem ou ppm.
+          </p>
           <div class="painel">
             <label class="drop"
               ><svg viewBox="0 0 44 44">
@@ -64,8 +72,7 @@
           <p class="msg" id="msg" role="status"></p>
         </div>
         <div class="abre" id="a-ver" hidden>
-          <span class="eyebrow">Autenticidade</span>
-          <h1>Verifique se o laudo é <em>autêntico</em></h1>
+          <h1>Verificação de laudo</h1>
           <p>
             Digite o número do laudo e a data da análise, como estão impressos no papel. Se o laudo
             tiver QR code, basta abrir pela câmera do celular.
@@ -162,29 +169,42 @@
     <section class="fatos" id="fatos">
       <div class="w">
         <div>
-          <h3>Seus dados ficam com você</h3>
-          <p>O TXT e a foto são lidos no navegador. Nada é enviado a um servidor.</p>
+          <h2>Como o gráfico é feito</h2>
+          <ul>
+            <li>O arquivo e a foto são lidos no seu navegador. Nada é enviado a servidor.</li>
+            <li>
+              Elementos abaixo de 3σ não entram no gráfico e são listados na nota, assim como
+              identificações improváveis (Tc, Pm, Po e outros).
+            </li>
+            <li>
+              Medidas em modo filme fino saem com aviso na imagem: não servem para teor em rocha ou
+              areia.
+            </li>
+            <li>FRX é semiquantitativo. Teor de ouro por FRX não é resultado definitivo.</li>
+          </ul>
         </div>
         <div>
-          <h3>Só entra o que foi detectado</h3>
-          <p>
-            Leituras abaixo de 3σ e elementos improváveis saem do gráfico e são listados na nota.
-          </p>
-        </div>
-        <div>
-          <h3>Aviso quando o método não serve</h3>
-          <p>
-            Medidas em filme fino saem com alerta na imagem, porque distorcem o teor em rocha e
-            areia.
-          </p>
+          <h2>Laboratório</h2>
+          <dl>
+            <dt>Equipamento</dt>
+            <dd>Shimadzu EDX-720, fluorescência de raios X por energia dispersiva</dd>
+            <dt>Responsável técnica</dt>
+            <dd>Camila Louyse Oliveira da Rocha, engenheira de materiais, CREA 2122990678</dd>
+            <dt>Contato</dt>
+            <dd>
+              (84) 98113-0998 ·
+              <a href="https://www.instagram.com/rngems_/">@rngems_</a>
+            </dd>
+          </dl>
         </div>
       </div>
     </section>
 
     <footer>
       <div class="w">
-        <div class="filete" aria-hidden="true"><i></i></div>
-        NR Gems · XRF Analytics. Análise semiquantitativa.
+        <img src="img/logo-nr-gems.png" alt="NR Gems" />
+        <p>Análises físico-químicas</p>
+        <p>(84) 98113-0998 · @rngems_</p>
       </div>
     </footer>
     <script src="js/leitura.js"></script>

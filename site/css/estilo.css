@@ -1,19 +1,15 @@
-/* Visual de joalheria: marfim, tipografia fina, ametista e ouro só nos detalhes. */
+/* Identidade da NR Gems, a mesma dos laudos: preto e branco, Public Sans, faixas pretas.
+   A ametista é a única cor forte; o roxo aparece só em links e foco. */
 :root {
   color-scheme: light dark;
-  --em: #4b2479;
-  --deep: #04291f;
-  --bg: light-dark(#f8f5ef, #11100e);
-  --paper: light-dark(#fffdf9, #1a1916);
-  --tint: light-dark(#f1ece2, #22201c);
-  --ink: light-dark(#1f1d19, #efe9de);
-  --soft: light-dark(#6b6458, #aaa397);
-  --line: light-dark(#e3dbcb, #36332d);
-  --gold: light-dark(#8a6c3a, #cdb07a);
-  --accent: light-dark(#5b2d8e, #bfa3ec);
+  --bg: light-dark(#ffffff, #0f0f0f);
+  --paper: light-dark(#f5f5f3, #181818);
+  --ink: light-dark(#111111, #f1f1f1);
+  --soft: light-dark(#5a5a5a, #a6a6a6);
+  --line: light-dark(#d9d9d9, #303030);
+  --accent: light-dark(#5b2d8e, #c2a6ee);
   --bad: light-dark(#a32020, #ff9a90);
-  --serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
-  --sans: Figtree, "Segoe UI", system-ui, sans-serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -35,30 +31,24 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 17px/1.65 var(--sans);
+  font: 17px/1.6 var(--sans);
   overflow-x: clip;
 }
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.08;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0;
 }
-h1 em,
-h2 em {
-  font-style: italic;
-  color: var(--accent);
-}
 h2 {
-  font-size: clamp(34px, 4.4vw, 50px);
-  font-weight: 300;
+  font-size: clamp(24px, 2.6vw, 30px);
 }
 h3 {
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.2;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 p {
   margin: 0;
@@ -69,41 +59,31 @@ p {
   margin: 0 auto;
   padding-inline: max(20px, 4vw);
 }
-
-/* Rótulo pequeno em caixa alta, como em vitrine */
-.topo nav a,
-.eyebrow {
-  font: 600 12px/1.4 var(--sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
-.eyebrow {
-  display: block;
-  color: var(--gold);
-  margin-bottom: 18px;
+a:hover {
+  color: var(--accent);
 }
 
-/* Botões retos, finos */
 button,
 a.bt {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font: 600 13px/1 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font: 600 15px/1 var(--sans);
   text-decoration: none;
   min-height: 46px;
   border-radius: 0;
   border: 1px solid var(--ink);
   background: transparent;
   color: var(--ink);
-  padding: 12px 24px;
+  padding: 12px 22px;
   cursor: pointer;
   transition:
-    background 0.25s,
-    color 0.25s,
-    border-color 0.25s;
+    background 0.15s,
+    color 0.15s;
 }
 .go {
   background: var(--ink);
@@ -112,10 +92,9 @@ a.bt {
 .go:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--bg);
+  color: #fff;
 }
-button:not(.go):hover,
-a.bt:not(.go):hover {
+button:not(.go):hover {
   background: var(--ink);
   color: var(--bg);
 }
@@ -125,13 +104,8 @@ button:disabled {
 }
 :focus-visible,
 .drop:focus-within {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-a {
-  color: inherit;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--gold);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -140,83 +114,82 @@ a {
   *,
   *::before,
   *::after {
-    animation: none !important;
     transition: none !important;
   }
 }
 
-/* Filete com losango no meio */
-.filete {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--gold);
-  max-width: 260px;
-  margin: 0 auto;
-}
-.filete::before,
-.filete::after {
-  content: "";
-  flex: 1;
-  border-top: 1px solid currentColor;
-  opacity: 0.6;
-}
-.filete i {
-  width: 7px;
-  height: 7px;
-  border: 1px solid currentColor;
-  transform: rotate(45deg);
-}
-
-/* Topo e abertura */
-.hero {
-  background: var(--bg);
-  text-align: center;
+/* Faixa preta do topo, como o cabeçalho do laudo */
+.barra {
+  background: #000;
+  color: #fff;
 }
 .topo {
   display: flex;
   align-items: center;
+  gap: 20px;
+  min-height: 72px;
+}
+.marca {
+  display: flex;
+  align-items: center;
   gap: 14px;
-  padding-block: 20px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-decoration: none;
 }
-.topo img {
-  width: 44px;
-  filter: brightness(0);
-  opacity: 0.85;
+.marca:hover {
+  color: inherit;
 }
-.topo b {
-  font: 500 22px var(--serif);
-  letter-spacing: 0.06em;
+.marca img {
+  width: 42px;
+}
+.marca span {
+  font-size: 15px;
+  color: #cfcfcf;
+  padding-left: 14px;
+  border-left: 1px solid #444;
 }
 .topo nav {
   margin-left: auto;
   display: flex;
-  gap: 30px;
+  gap: 28px;
 }
 .topo nav a {
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
   padding: 10px 0;
-  color: var(--soft);
-  transition: color 0.2s;
+  color: #e6e6e6;
 }
 .topo nav a:hover {
-  color: var(--ink);
+  color: #fff;
+  text-decoration: underline;
 }
-/* Abertura em duas colunas: texto e a foto da ametista */
+
+/* Abertura: texto e foto da ametista */
 .palco {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 88px);
-  padding-block: clamp(40px, 6vw, 88px) clamp(64px, 8vw, 112px);
-  text-align: left;
+  gap: clamp(32px, 6vw, 80px);
+  padding-block: clamp(40px, 6vw, 80px);
+}
+.abre > * {
+  max-width: 580px;
+}
+h1 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.abre > p {
+  font-size: 18px;
+  margin-top: 18px;
+  max-width: 48ch;
+  color: var(--soft);
 }
 .foto-gema {
   margin: 0;
-  justify-self: center;
-  width: min(100%, 470px);
+  justify-self: start;
+  width: min(100%, 460px);
 }
 .foto-gema img {
   display: block;
@@ -224,81 +197,39 @@ a {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  padding: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  box-shadow: 0 40px 70px -40px #2a1a4466;
 }
 .foto-gema figcaption {
-  margin-top: 16px;
-  text-align: center;
-  font: 400 20px var(--serif);
+  margin-top: 10px;
+  font-size: 14px;
   color: var(--soft);
 }
-.foto-gema figcaption em {
-  color: var(--accent);
-}
-@media (max-width: 900px) {
-  .palco {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: center;
-  }
-  .foto-gema {
-    order: -1;
-    width: min(100%, 340px);
-  }
-  .abre > * {
-    margin-inline: auto;
-  }
-}
-.abre > * {
-  max-width: 600px;
-}
-h1 {
-  font-size: clamp(42px, 6.4vw, 76px);
-  font-weight: 300;
-  letter-spacing: -0.01em;
-}
-.abre > p {
-  font-size: 18px;
-  margin-top: 22px;
-  max-width: 46ch;
-  color: var(--soft);
-}
+
 .painel {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: 44px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px #3a2d1440;
-  padding: 8px;
+  gap: 12px;
+  margin-top: 32px;
 }
 .drop {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 4px;
-  min-height: 190px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 150px;
   padding: 18px;
+  border: 1px dashed var(--soft);
+  background: var(--paper);
   cursor: pointer;
-  transition: background 0.25s;
-}
-.drop + .drop::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 26px;
-  bottom: 26px;
-  border-left: 1px solid var(--line);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
 }
 .drop:hover,
 .drop.on {
-  background: var(--tint);
+  border: 1px solid var(--ink);
+  background: var(--bg);
 }
 .drop input {
   position: absolute;
@@ -309,7 +240,8 @@ h1 {
   cursor: pointer;
 }
 .drop b {
-  font: 500 24px/1.2 var(--serif);
+  font-size: 18px;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 .drop span {
@@ -317,23 +249,23 @@ h1 {
   font-size: 14px;
 }
 .drop svg {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 10px;
+  width: 30px;
+  height: 30px;
+  margin-bottom: auto;
   fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.2;
+  stroke: var(--ink);
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .drop img {
-  width: 74px;
-  height: 74px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
-  margin-bottom: 8px;
+  margin-bottom: auto;
 }
 .msg {
-  margin-top: 18px !important;
+  margin-top: 16px !important;
   min-height: 27px;
   font-size: 16px !important;
   color: var(--ink) !important;
@@ -341,69 +273,68 @@ h1 {
 }
 .ex {
   font-size: 15px !important;
-  margin-top: 6px !important;
   color: var(--soft);
+}
+@media (max-width: 900px) {
+  .palco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foto-gema {
+    order: -1;
+    justify-self: start;
+    width: min(100%, 420px);
+  }
 }
 @media (max-width: 560px) {
   .topo {
     flex-wrap: wrap;
-    justify-content: center;
-    padding-block: 16px 8px;
+    gap: 4px 16px;
+    padding-block: 12px 4px;
+  }
+  .marca span {
+    display: none;
   }
   .topo nav {
-    width: 100%;
-    margin-left: 0;
-    justify-content: center;
-    gap: 18px;
-  }
-  .topo nav a {
-    letter-spacing: 0.12em;
-    font-size: 11px;
+    gap: 20px;
   }
   .painel {
     grid-template-columns: minmax(0, 1fr);
   }
   .drop {
-    min-height: 140px;
-  }
-  .drop + .drop::before {
-    left: 26px;
-    right: 26px;
-    top: 0;
-    bottom: auto;
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    min-height: 120px;
   }
 }
 
 /* Verificação de laudo */
 .vf {
   display: block;
-  padding: 26px;
-  text-align: left;
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
 .campos {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
 }
 #m-cod {
   grid-template-columns: minmax(0, 1fr);
 }
 .vf label {
   display: block;
-  font: 600 12px var(--sans);
-  letter-spacing: 0.2em;
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--soft);
 }
 .vf input {
   display: block;
-  margin-top: 10px;
+  margin-top: 6px;
   font: 500 19px var(--sans);
-  letter-spacing: 0.04em;
-  min-height: 54px;
-  padding: 8px 14px;
+  min-height: 52px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 0;
   background: var(--bg);
@@ -411,36 +342,39 @@ h1 {
   text-transform: uppercase;
   width: 100%;
 }
+.vf input:focus {
+  border-color: var(--ink);
+}
+#dat {
+  font-size: 17px;
+  text-transform: none;
+}
 #cod {
-  font: 500 22px ui-monospace, Consolas, monospace;
-  letter-spacing: 0.08em;
+  font: 500 21px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.06em;
 }
 .vf input::placeholder {
   color: var(--soft);
-  opacity: 0.7;
-  font-weight: 400;
+  opacity: 0.6;
 }
 .acoes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 20px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .acoes .go {
-  min-height: 52px;
-  padding-inline: 34px;
+  min-height: 50px;
+  padding-inline: 30px;
 }
 button.troca {
   border: 0;
   min-height: 44px;
   padding: 8px 0;
-  font: 400 15px var(--sans);
-  letter-spacing: 0;
-  text-transform: none;
+  font-weight: 400;
   text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   color: var(--soft);
 }
 button.troca:hover {
@@ -448,21 +382,22 @@ button.troca:hover {
   color: var(--ink);
 }
 #s-ver {
-  padding-block: clamp(44px, 5vw, 80px);
+  padding-block: clamp(40px, 5vw, 72px);
   border-top: 1px solid var(--line);
 }
+
+/* Resultado da verificação, com o mesmo desenho do laudo */
 .cert {
-  border: 1px solid var(--line);
-  overflow: hidden;
-  background: var(--paper);
+  border: 1px solid var(--ink);
+  background: var(--bg);
   margin-bottom: 48px;
 }
 .selo {
   display: flex;
-  gap: 22px;
+  gap: 18px;
   align-items: center;
-  padding: 28px clamp(20px, 3vw, 40px);
-  background: var(--em);
+  padding: 20px clamp(18px, 3vw, 32px);
+  background: #000;
   color: #fff;
 }
 .selo.nao {
@@ -470,55 +405,60 @@ button.troca:hover {
 }
 .selo svg {
   flex: none;
-  width: 58px;
-  height: 58px;
+  width: 46px;
+  height: 46px;
   fill: none;
   stroke: #fff;
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .selo h2 {
-  font-size: clamp(28px, 3.6vw, 40px);
-  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 28px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .selo p {
-  margin-top: 6px;
-  opacity: 0.9;
+  margin-top: 4px;
+  color: #d6d6d6;
 }
 .cert dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px 40px;
+  gap: 22px 36px;
   margin: 0;
-  padding: 32px clamp(20px, 3vw, 40px);
+  padding: 28px clamp(18px, 3vw, 32px);
 }
 .cert dt {
-  color: var(--gold);
-  font: 600 11px var(--sans);
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--soft);
 }
 .cert dd {
-  margin: 6px 0 0;
-  font-weight: 600;
+  margin: 4px 0 0;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 .cert .tudo {
   grid-column: 1/-1;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
 }
 .cert .tudo dd {
-  font: 400 26px/1.35 var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 .pdf {
   border-top: 1px solid var(--line);
-  padding: 26px clamp(20px, 3vw, 40px);
+  padding: 24px clamp(18px, 3vw, 32px);
 }
 .pdf .drop {
-  min-height: 104px;
-  border: 1px dashed var(--gold);
-  margin-top: 14px;
-  color: var(--ink);
+  min-height: 96px;
+  margin-top: 12px;
+  justify-content: center;
 }
 .pdf output {
   display: block;
@@ -528,11 +468,11 @@ button.troca:hover {
 .como {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 56px;
+  gap: 28px 48px;
 }
 .como p {
   color: var(--soft);
-  margin-top: 10px;
+  margin-top: 8px;
 }
 @media (max-width: 760px) {
   .cert dl,
@@ -546,20 +486,20 @@ button.troca:hover {
 
 /* Gráfico */
 #resultado {
-  padding-block: clamp(56px, 7vw, 100px);
+  padding-block: clamp(48px, 6vw, 88px);
   border-top: 1px solid var(--line);
 }
 .cab {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 18px;
   align-items: end;
   justify-content: space-between;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 .cab p {
   color: var(--soft);
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .bar {
   display: flex;
@@ -569,13 +509,12 @@ button.troca:hover {
 }
 .seg {
   display: flex;
-  border: 1px solid var(--line);
-  padding: 3px;
+  border: 1px solid var(--ink);
 }
 .seg button {
   border: 0;
-  min-height: 40px;
-  padding: 6px 20px;
+  min-height: 44px;
+  padding: 6px 18px;
 }
 .seg [aria-pressed="true"] {
   background: var(--ink);
@@ -583,9 +522,8 @@ button.troca:hover {
 }
 .scroll {
   overflow-x: auto;
-  background: #fffdf9;
+  background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 30px 60px -34px #3a2d1440;
 }
 canvas {
   display: block;
@@ -595,36 +533,44 @@ canvas {
 #nota {
   color: var(--soft);
   font-size: 15px;
-  margin-top: 20px;
+  margin-top: 16px;
   max-width: 80ch;
 }
 
-/* Três garantias */
+/* Como funciona e dados do laboratório */
 .fatos {
   background: var(--paper);
-  border-block: 1px solid var(--line);
-  padding-block: clamp(48px, 6vw, 84px);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(48px, 6vw, 80px);
 }
 .fatos .w {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px 56px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px 72px;
 }
-.fatos .w > div {
-  text-align: center;
-}
-.fatos .w > div::before {
-  content: "";
-  display: block;
-  width: 9px;
-  height: 9px;
-  margin: 0 auto 22px;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
-}
-.fatos p {
-  margin-top: 10px;
+.fatos ul {
+  margin: 18px 0 0;
+  padding-left: 20px;
   color: var(--soft);
+}
+.fatos li + li {
+  margin-top: 10px;
+}
+.fatos dl {
+  margin: 18px 0 0;
+}
+.fatos dt {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--soft);
+}
+.fatos dt:not(:first-child) {
+  margin-top: 16px;
+}
+.fatos dd {
+  margin: 2px 0 0;
 }
 @media (max-width: 760px) {
   .fatos .w {
@@ -632,24 +578,18 @@ canvas {
   }
 }
 
+/* Rodapé preto, como a contracapa do laudo */
 footer {
-  border-top: 1px solid var(--line);
-  color: var(--soft);
-  font-size: 14px;
-  padding-block: 36px 40px;
-  text-align: center;
+  background: #000;
+  color: #d6d6d6;
+  font-size: 15px;
+  padding-block: 44px;
 }
-footer .filete {
-  margin-bottom: 18px;
+footer img {
+  width: 64px;
+  display: block;
+  margin-bottom: 14px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .topo img {
-    filter: none;
-    opacity: 1;
-  }
-}
-:root[data-theme="dark"] .topo img {
-  filter: none;
-  opacity: 1;
+footer p + p {
+  margin-top: 2px;
 }

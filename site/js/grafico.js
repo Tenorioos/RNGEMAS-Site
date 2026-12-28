@@ -35,7 +35,7 @@ img($("logo").src).then((i) => {
 });
 document.fonts?.load &&
   Promise.all(
-    ['500 60px "Cormorant Garamond"', "400 26px Figtree", "600 26px Figtree"].map((f) =>
+    ['700 60px "Public Sans"', '400 26px "Public Sans"', '600 26px "Public Sans"'].map((f) =>
       document.fonts.load(f),
     ),
   ).then(
@@ -51,10 +51,10 @@ function desenhar() {
   cv.width = W;
   cv.height = H;
   const x = cv.getContext("2d"),
-    F = 'Figtree,"Segoe UI",Arial,sans-serif',
-    S = '"Cormorant Garamond","Palatino Linotype",Georgia,serif',
-    INK = "#1f1d19",
-    SO = "#6b6458";
+    F = '"Public Sans","Segoe UI",Arial,sans-serif',
+    S = F,
+    INK = "#111111",
+    SO = "#5a5a5a";
   const it = R.an.filter((d) => d.ok && !d.art),
     pp = E.un === "ppm",
     val = (d) => (pp ? d.ppm : d.ppm / 1e4),
@@ -71,7 +71,7 @@ function desenhar() {
       x.beginPath();
       x.roundRect(a, b, w, h, r);
     };
-  x.fillStyle = "#fffdf9";
+  x.fillStyle = "#fff";
   x.fillRect(0, 0, W, H);
   const L = pp ? 210 : 150,
     M = 70,
@@ -82,12 +82,10 @@ function desenhar() {
     fy = y0 + 6;
   let xr = W - M,
     tf = 66;
-  x.font = `500 ${tf}px ${S}`;
-  while (tf > 30 && x.measureText(R.nome).width > W - 2 * M - 190) x.font = `500 ${--tf}px ${S}`;
-  x.letterSpacing = "5px";
-  T("COMPOSIÇÃO QUÍMICA POR FRX", M, 72, "600 24px", "left", "#8a6c3a");
-  x.letterSpacing = "0px";
-  T(R.nome, M, 140, `500 ${tf}px`, "left", INK, S);
+  x.font = `700 ${tf}px ${S}`;
+  while (tf > 30 && x.measureText(R.nome).width > W - 2 * M - 190) x.font = `700 ${--tf}px ${S}`;
+  T("COMPOSIÇÃO QUÍMICA (FRX)", M, 72, "700 26px", "left", SO);
+  T(R.nome, M, 140, `700 ${tf}px`, "left", INK, S);
   T("Gerado em " + quando, M, 184, "400 26px", "left", SO);
   if (marca) {
     x.filter = "invert(1)";
@@ -102,7 +100,7 @@ function desenhar() {
     mg = 10 ** Math.floor(Math.log10(bruto)),
     ps = [1, 2, 2.5, 5, 10].map((k) => k * mg).find((k) => k >= bruto);
   for (let v = 0; v <= top; v += ps) {
-    x.fillStyle = v ? "#ece5d8" : "#1f1d19";
+    x.fillStyle = v ? "#e6e6e6" : "#111111";
     x.fillRect(L, Y(v) - 1, xr - L, 2);
     T(
       nf(v, ps < 1 ? Math.ceil(-Math.log10(ps)) : ps % 1 ? 1 : 0),
@@ -123,7 +121,7 @@ function desenhar() {
     fr = Math.max(13, Math.min(28, s / (mx * 0.6))),
     b = Math.min(s * 0.62, 150),
     g = x.createLinearGradient(0, y0, 0, y1);
-  g.addColorStop(0, "#8a5cc7");
+  g.addColorStop(0, "#5b2d8e");
   g.addColorStop(1, "#4b2479");
   it.forEach((d, i) => {
     const cx = L + (i + 0.5) * s,
@@ -146,18 +144,21 @@ function desenhar() {
   if (foto) {
     const q = Math.min(foto.width, foto.height);
     x.save();
-    x.shadowColor = "#3a2d1433";
+    x.shadowColor = "#0000";
     x.shadowBlur = 40;
     x.shadowOffsetY = 16;
     x.fillStyle = "#fff";
-    rr(fx, fy, lado, lado, 4);
+    rr(fx, fy, lado, lado, 0);
     x.fill();
     x.restore();
     x.save();
-    rr(fx, fy, lado, lado, 4);
+    rr(fx, fy, lado, lado, 0);
     x.clip();
     x.drawImage(foto, (foto.width - q) / 2, (foto.height - q) / 2, q, q, fx, fy, lado, lado);
     x.restore();
+    x.lineWidth = 5;
+    x.strokeStyle = INK;
+    x.strokeRect(fx, fy, lado, lado);
   }
   if (R.filme)
     T(
