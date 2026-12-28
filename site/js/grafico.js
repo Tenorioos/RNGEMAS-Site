@@ -1,5 +1,5 @@
 // Estado da página e desenho do gráfico em canvas
-const E = { txt: null, foto: null, un: "%", cod: "" };
+const E = { txt: null, foto: null, un: "%" };
 let R = null,
   foto = null,
   quando = "",

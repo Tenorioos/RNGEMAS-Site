@@ -1,6 +1,9 @@
 """Registro de laudos para a página de verificação do XRF Analytics.
 
 Instalar uma vez:  pip install -r requirements.txt
+Cada laudo fica no registro duas vezes, com a mesma cifra: uma aberta pelo
+código do QR e outra pelo número do laudo junto com a data da análise.
+
 Arquivos gerados:
   site/registros.json           -> vai para o site (cifrado, não expõe dados)
   privado/codigos_PRIVADO.csv   -> NÃO publicar: guarda o código de cada laudo
@@ -40,6 +43,21 @@ def chaves(codigo):
     return d[:16].hex(), d[16:]
 
 
+def normalizar_data(texto):
+    """Aceita 5/3/2026, 05-03-2026 ou 05.03.2026 e devolve 05/03/2026."""
+    m = re.fullmatch(r"\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\s*", texto or "")
+    if not m:
+        raise ValueError(f"data da análise inválida: {texto!r}. Use dd/mm/aaaa")
+    d, mes, a = (int(x) for x in m.groups())
+    return datetime.date(a, mes, d).strftime("%d/%m/%Y")
+
+
+def segredo_numero(numero, data):
+    """Igual a segredoNumero() em site/js/verificacao.js."""
+    d, mes, a = normalizar_data(data).split("/")
+    return "N" + limpar(numero) + "D" + d + mes + a
+
+
 def ler_registro():
     if not os.path.exists(REGISTRO):
         return {}
@@ -58,6 +76,17 @@ def gravar(reg, codigo, dados):
     os.replace(temporario, REGISTRO)
 
 
+def gravar_ambos(reg, codigo, dados):
+    """Grava pelo código e pelo número + data. Devolve False se a data não servir."""
+    gravar(reg, codigo, dados)
+    try:
+        segredo = segredo_numero(dados["numero"], dados["data"])
+    except ValueError:
+        return False
+    gravar(reg, segredo, dados)
+    return True
+
+
 def abrir(reg, codigo):
     ident, chave = chaves(codigo)
     if ident not in reg:
@@ -68,11 +97,13 @@ def abrir(reg, codigo):
 
 def registrar(reg, dados):
     """Cria o registro e devolve o código no formato XXXX-XXXX-XXXX."""
+    if chaves(segredo_numero(dados["numero"], dados["data"]))[0] in reg:
+        raise ValueError("já existe um laudo com esse número e essa data")
     puro = "".join(secrets.choice(LETRAS) for _ in range(12))
     codigo = "-".join(puro[i:i + 4] for i in (0, 4, 8))
     dados = {**dados, "situacao": "valido",
              "registrado": datetime.date.today().strftime("%d/%m/%Y")}
-    gravar(reg, codigo, dados)
+    gravar_ambos(reg, codigo, dados)
     os.makedirs(PASTA, exist_ok=True)
     novo = not os.path.exists(PRIVADO)
     with open(PRIVADO, "a", newline="", encoding="utf-8-sig" if novo else "utf-8") as f:
@@ -88,14 +119,14 @@ def vincular_pdf(reg, codigo, caminho):
     dados = abrir(reg, codigo)
     with open(caminho, "rb") as f:
         dados["pdf"] = hashlib.sha256(f.read()).hexdigest()
-    gravar(reg, codigo, dados)
+    gravar_ambos(reg, codigo, dados)
     return dados
 
 
 def cancelar(reg, codigo, motivo):
     dados = abrir(reg, codigo)
     dados.update(situacao="cancelado", motivo=motivo)
-    gravar(reg, codigo, dados)
+    gravar_ambos(reg, codigo, dados)
     return dados
 
 
@@ -108,18 +139,20 @@ def gerar_qr(numero, codigo):
 
 
 def main():
-    print("1  Registrar laudo novo\n2  Vincular o PDF final (depois de assinar)\n3  Cancelar laudo")
+    print("1  Registrar laudo novo\n2  Vincular o PDF final (depois de assinar)\n3  Cancelar laudo\n"
+          "4  Liberar consulta por número e data (laudo registrado antes dessa opção)")
     op = input("Opção: ").strip()
     try:
         reg = ler_registro()
         if op == "1":
-            campos = [("numero", "Número do laudo"), ("data", "Data da análise"),
+            campos = [("numero", "Número do laudo"), ("data", "Data da análise (dd/mm/aaaa)"),
                       ("amostra", "Código da amostra"), ("massa", "Massa"),
                       ("metodos", "Métodos (ex.: FRX, densidade)"),
                       ("conclusao", "Conclusão, em uma frase")]
             dados = {c: input(f"{t}: ").strip() for c, t in campos}
             if not dados["numero"] or not dados["conclusao"]:
                 raise ValueError("número e conclusão são obrigatórios")
+            dados["data"] = normalizar_data(dados["data"])
             dados.update(responsavel=RESPONSAVEL, crea=CREA)
             codigo = registrar(reg, dados)
             print(f"\n✔ Código do laudo {dados['numero']}: {codigo}")
@@ -135,6 +168,12 @@ def main():
             codigo = input("Código do laudo: ")
             d = cancelar(reg, codigo, input("Motivo (aparece no site): ").strip())
             print("✔ Laudo cancelado:", d["numero"])
+        elif op == "4":
+            codigo = input("Código do laudo: ")
+            d = abrir(reg, codigo)
+            if not gravar_ambos(reg, codigo, d):
+                raise ValueError(f"a data {d.get('data')!r} do laudo não está em dd/mm/aaaa")
+            print(f"✔ Laudo {d['numero']} agora abre também pelo número e pela data {d['data']}")
         else:
             raise ValueError("opção inválida")
         print(f"\nAgora envie site/registros.json ao GitHub (git add, commit, push).\nNunca publique a pasta privado/.")

@@ -92,8 +92,9 @@ $("novo").onclick = async () => {
 };
 $("png").onclick = () =>
   $("cv").toBlob((b) => salvar(R.nome.replace(/[^\p{L}\d._-]+/gu, "_") + "_composicao.png", b));
-$("cod").oninput = (e) => {
-  E.cod = e.target.value;
+$("troca").onclick = () => {
+  trocarModo(!porCodigo);
+  $(porCodigo ? "cod" : "num").focus();
 };
 $("vf").onsubmit = (e) => {
   e.preventDefault();
@@ -107,8 +108,8 @@ function rota() {
   $("resultado").hidden = v || !R;
   $("fatos").hidden = v;
   if (/^laudo-/i.test(h)) {
-    E.cod = h.slice(6).toUpperCase();
-    $("cod").value = E.cod;
+    trocarModo(true);
+    $("cod").value = h.slice(6).toUpperCase();
     verificar();
   } else if (v) scrollTo(0, 0);
   else if (h) $(h)?.scrollIntoView();

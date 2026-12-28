@@ -24,6 +24,7 @@ Site estático em português do Brasil que lê o `.txt` do Shimadzu EDX-720 e ge
 - Escape com `esc()` ou use `textContent` para qualquer texto vindo de arquivo ou do registro.
 - A cifra do registro precisa ser igual em `verificacao.js` e `registrar_laudo.py`: PBKDF2-SHA256, sal `xrf-analytics-laudos-v1`, 200.000 voltas, 48 bytes (16 de identificador, 32 de chave), AES-GCM com IV de 12 bytes. Mudar isso invalida os laudos já emitidos.
 - O endereço `#laudo-XXXX-XXXX-XXXX` está nos QR codes impressos. Não mude esse formato.
+- Cada laudo fica duas vezes no registro, com a mesma cifra: pelo código e pelo segredo `N` + número só com letras e algarismos em maiúsculas + `D` + data da análise em ddmmaaaa (ex.: `NRNG0042026D05032026`). `segredoNumero()` em `verificacao.js` e `segredo_numero()` no script precisam continuar iguais. O site pede número + data; o código fica como alternativa e para o QR.
 
 ## Regras de FRX
 - 1 % = 10.000 ppm. A coluna Std.Dev. é 1 sigma; abaixo de 3 sigma o elemento é "não detectado".

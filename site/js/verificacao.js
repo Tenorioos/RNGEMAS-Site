@@ -65,35 +65,57 @@ async function conferir(f) {
       ? `${f.name} é idêntico ao PDF registrado.`
       : `${f.name} é diferente do PDF registrado. Pode ter sido alterado, ou salvo de novo por outro programa. Peça o original à NR Gems.`;
 }
+// Dois jeitos de abrir o mesmo registro: o código do QR ou o número do laudo com a data da análise.
+let porCodigo = false;
+function trocarModo(cod) {
+  porCodigo = cod;
+  $("m-num").hidden = cod;
+  $("m-cod").hidden = !cod;
+  $("troca").textContent = cod ? "Usar número e data" : "Tenho o código do QR";
+  $("m-ver").textContent = "";
+}
+// Igual a segredo_numero() em registrar_laudo.py
+const segredoNumero = (numero, iso) => {
+  const [a, m, d] = iso.split("-");
+  return "N" + limpar(numero) + "D" + d + m + a;
+};
 async function verificar() {
-  const c = limpar(E.cod),
-    eu = ++vez;
+  const eu = ++vez,
+    aviso = (t) => {
+      $("m-ver").textContent = t;
+    };
   laudo = null;
   $("cert").hidden = true;
-  $("m-ver").textContent = "";
-  if (c.length !== 12) {
-    $("m-ver").textContent = `O código tem 12 letras e números. Você digitou ${c.length}.`;
-    return;
+  aviso("");
+  let segredo;
+  if (porCodigo) {
+    const c = limpar($("cod").value);
+    if (c.length !== 12) return aviso(`O código tem 12 letras e números. Você digitou ${c.length}.`);
+    if (/[01IO]/.test(c)) return aviso("O código não usa 0, 1, I nem O. Confira esses caracteres.");
+    segredo = c;
+  } else {
+    const n = $("num").value,
+      d = $("dat").value;
+    if (!limpar(n)) return aviso("Digite o número do laudo.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return aviso("Informe a data da análise impressa no laudo.");
+    segredo = segredoNumero(n, d);
   }
-  if (/[01IO]/.test(c)) {
-    $("m-ver").textContent = "O código não usa 0, 1, I nem O. Confira esses caracteres.";
-    return;
-  }
-  $("m-ver").textContent = "Verificando...";
+  aviso("Verificando...");
   try {
-    const l = await abrirLaudo(c);
+    const l = await abrirLaudo(segredo);
     if (eu !== vez) return;
-    if (!l) {
-      $("m-ver").textContent = "Código não encontrado no registro. Confira a digitação.";
-      return;
-    }
+    if (!l)
+      return aviso(
+        porCodigo
+          ? "Código não encontrado no registro. Confira a digitação."
+          : "Nenhum laudo com esse número nessa data. Confira os dois no papel.",
+      );
     laudo = l;
-    $("m-ver").textContent = "";
+    aviso("");
     certificado(l);
     $("s-ver").scrollIntoView();
   } catch {
     if (eu === vez)
-      $("m-ver").textContent =
-        "Não consegui consultar o registro agora. Isso não diz nada sobre o laudo; tente de novo.";
+      aviso("Não consegui consultar o registro agora. Isso não diz nada sobre o laudo; tente de novo.");
   }
 }

@@ -382,23 +382,28 @@ h1 {
   padding: 26px;
   text-align: left;
 }
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+}
+#m-cod {
+  grid-template-columns: minmax(0, 1fr);
+}
 .vf label {
+  display: block;
   font: 600 12px var(--sans);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--soft);
 }
-.vf div {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
 .vf input {
-  flex: 1;
-  font: 500 22px ui-monospace, Consolas, monospace;
-  letter-spacing: 0.08em;
+  display: block;
+  margin-top: 10px;
+  font: 500 19px var(--sans);
+  letter-spacing: 0.04em;
   min-height: 54px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 0;
   background: var(--bg);
@@ -406,13 +411,41 @@ h1 {
   text-transform: uppercase;
   width: 100%;
 }
+#cod {
+  font: 500 22px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.08em;
+}
 .vf input::placeholder {
   color: var(--soft);
   opacity: 0.7;
   font-weight: 400;
 }
-.vf button {
-  min-height: 54px;
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 18px;
+}
+.acoes .go {
+  min-height: 52px;
+  padding-inline: 34px;
+}
+button.troca {
+  border: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  font: 400 15px var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+  color: var(--soft);
+}
+button.troca:hover {
+  background: none;
+  color: var(--ink);
 }
 #s-ver {
   padding-block: clamp(44px, 5vw, 80px);
@@ -506,8 +539,8 @@ h1 {
   .como {
     grid-template-columns: minmax(0, 1fr);
   }
-  .vf div {
-    flex-direction: column;
+  .campos {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -30,4 +30,6 @@ New > Static Site, conecte o repositório, deixe **Build Command** vazio e use `
 2. Preencha `ENDERECO` em `ferramentas/registrar_laudo.py` com o endereço definitivo do site.
 3. `python ferramentas/registrar_laudo.py`, opção 1: gera o código e o QR code em `privado/`.
 4. Coloque os dois no laudo, gere o PDF, assine e vincule pela opção 2.
+   O cliente confere no site pelo número do laudo + data da análise, ou pelo QR code.
+   Laudos registrados antes da consulta por número: use a opção 4 (pede o código).
 5. Envie `site/registros.json` ao GitHub.

@@ -5,7 +5,7 @@
     <title>XRF Analytics</title>
     <meta
       name="claude:search"
-      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos por código e oferece os códigos Python. Visual de joalheria em marfim, com a foto de uma ametista lapidada."
+      content="Site em português que transforma o resultado de fluorescência de raios X (FRX) do Shimadzu EDX-720 em gráfico. A pessoa arrasta o arquivo .txt e a foto da amostra e recebe na hora um gráfico de barras da composição química, em porcentagem ou ppm, para baixar em PNG. Também verifica a autenticidade de laudos pelo número e pela data e oferece os códigos Python. Visual de joalheria em marfim, com a foto de uma ametista lapidada."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link
@@ -67,26 +67,44 @@
           <span class="eyebrow">Autenticidade</span>
           <h1>Verifique se o laudo é <em>autêntico</em></h1>
           <p>
-            Digite o código impresso no laudo ou abra pelo QR code. Só quem tem o código consegue
-            ver o registro.
+            Digite o número do laudo e a data da análise, como estão impressos no papel. Se o laudo
+            tiver QR code, basta abrir pela câmera do celular.
           </p>
           <form class="painel vf" id="vf">
-            <label for="cod">Código de verificação</label>
-            <div>
-              <input
-                type="text"
-                id="cod"
-                placeholder="XXXX-XXXX-XXXX"
-                autocomplete="off"
-                autocapitalize="characters"
-                spellcheck="false"
-                maxlength="20"
-              /><button class="go">Verificar</button>
+            <div class="campos" id="m-num">
+              <label
+                >Número do laudo<input
+                  type="text"
+                  id="num"
+                  placeholder="RNG-0000-000"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  maxlength="40"
+              /></label>
+              <label>Data da análise<input type="date" id="dat" /></label>
+            </div>
+            <div class="campos" id="m-cod" hidden>
+              <label
+                >Código de verificação<input
+                  type="text"
+                  id="cod"
+                  placeholder="XXXX-XXXX-XXXX"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  maxlength="20"
+              /></label>
+            </div>
+            <div class="acoes">
+              <button class="go">Verificar</button
+              ><button type="button" class="troca" id="troca">Tenho o código do QR</button>
             </div>
           </form>
           <p class="msg" id="m-ver" role="status"></p>
           <p class="ex">
-            Quer testar? <a href="#laudo-FPU8-8LCM-MHYY">Abra o laudo de exemplo</a>.
+            Quer testar? Use o número RNG-0000-000 com a data 28/12/2026, ou
+            <a href="#laudo-FPU8-8LCM-MHYY">abra o laudo de exemplo</a>.
           </p>
         </div>
         </div>
@@ -112,7 +130,7 @@
             </p>
           </div>
           <div>
-            <h3>Código não encontrado?</h3>
+            <h3>Laudo não encontrado?</h3>
             <p>
               Laudos antigos podem não estar neste registro. Confirme com a NR Gems: (84) 98113-0998
               ou @rngems_ no Instagram.
