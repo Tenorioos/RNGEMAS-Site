@@ -17,7 +17,7 @@ import secrets
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 # Endereço definitivo do site. Preencha ANTES de imprimir o primeiro QR code.
-ENDERECO = ""            # ex.: "https://seudominio.com.br/"
+ENDERECO = "https://rngemas-site.onrender.com/"
 
 RESPONSAVEL = "Camila Louyse Oliveira da Rocha"
 CREA = "2122990678"
