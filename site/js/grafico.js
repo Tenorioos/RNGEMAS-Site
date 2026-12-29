@@ -43,7 +43,7 @@ document.fonts?.load &&
     () => {},
   );
 
-const RESSALVA_AU = "Au: leitura dentro da margem de erro, presença não confirmada.";
+const RESSALVA_AU = "Au no gráfico, mas abaixo de 3σ: presença não confirmada.";
 function desenhar() {
   if (!R) return;
   const cv = $("cv"),
@@ -56,7 +56,7 @@ function desenhar() {
     S = F,
     INK = "#111111",
     SO = "#5a5a5a";
-  // O Au entra mesmo abaixo de 3σ, com a ressalva no rodapé da imagem
+  // O Au entra mesmo abaixo de 3σ, com a ressalva só na nota da página
   const it = R.an.filter((d) => (d.ok || d.a === "Au") && !d.art),
     pp = E.un === "ppm",
     val = (d) => (pp ? d.ppm : d.ppm / 1e4),
@@ -171,9 +171,7 @@ function desenhar() {
     x.drawImage(marca, lx, ly, lm, lh);
     x.filter = "none";
   }
-  // Au abaixo de 3σ: a barra aparece, mas a imagem diz que não está confirmado
   const semAu = R.an.some((d) => d.a === "Au" && !d.ok && !d.art);
-  if (semAu) T(RESSALVA_AU, M, 1196, "400 26px", "left", SO);
   if (R.filme)
     T(
       "Medida em modo filme fino: em rocha ou areia, os teores são apenas indicativos.",
@@ -185,7 +183,7 @@ function desenhar() {
     );
   cv.setAttribute(
     "aria-label",
-    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", ") + (semAu ? ". " + RESSALVA_AU : ""),
+    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", "),
   );
   $("u-pct").setAttribute("aria-pressed", !pp);
   $("u-ppm").setAttribute("aria-pressed", pp);
@@ -194,9 +192,10 @@ function desenhar() {
     c = R.an.filter((d) => !d.ok && !d.art && d.a !== "Au").map((d) => d.a);
   const nd = it.filter((d) => d.ok).length;
   $("sub").textContent = m + `${nd} ${nd === 1 ? "elemento detectado" : "elementos detectados"}.`;
-  // A nota é só para quem opera: fica na página, nunca no canvas (PNG). O Au já está na imagem
+  // A nota é só para quem opera: fica na página, nunca no canvas (PNG).
   $("nota").textContent =
-    (a.length || c.length ? "Só nesta tela, não sai no PNG. " : "") +
+    (a.length || c.length || semAu ? "Só nesta tela, não sai no PNG. " : "") +
     (a.length ? `Fora do gráfico por identificação improvável: ${a.join(", ")}. ` : "") +
-    (c.length ? `Não detectados (abaixo de 3σ): ${c.join(", ")}.` : "");
+    (c.length ? `Não detectados (abaixo de 3σ): ${c.join(", ")}. ` : "") +
+    (semAu ? RESSALVA_AU : "");
 }
