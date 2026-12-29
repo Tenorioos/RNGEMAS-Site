@@ -2,8 +2,7 @@
 const E = { txt: null, foto: null, un: "%" };
 let R = null,
   foto = null,
-  quando = "",
-  marca = null;
+  quando = "";
 const EXEMPLO =
   "Sample : Exemplo simulado\nQuantitative Result\n" +
   [
@@ -29,10 +28,6 @@ const img = (u) =>
     i.onerror = er;
     i.src = u;
   });
-img($("logo").src).then((i) => {
-  marca = i;
-  desenhar();
-});
 document.fonts?.load &&
   Promise.all(
     ['700 60px "Public Sans"', '400 26px "Public Sans"', '600 26px "Public Sans"'].map((f) =>
@@ -82,15 +77,11 @@ function desenhar() {
     lado = 430,
     fx = W - M - lado,
     fy = 44,
-    lm = 150, // largura da logo; com foto, ela fica centralizada logo abaixo
-    lh = marca ? (lm * marca.height) / marca.width : 0,
-    lx = foto ? fx + (lado - lm) / 2 : W - M - lm,
-    ly = foto ? fy + lado + 28 : 40,
-    fim = foto ? ly + lh : 0;
+    fim = foto ? fy + lado : 0;
   let xr = W - M,
     tf = 66;
   x.font = `700 ${tf}px ${S}`;
-  while (tf > 30 && x.measureText(R.nome).width > (foto ? fx - M - 40 : W - 2 * M - 210)) x.font = `700 ${--tf}px ${S}`;
+  while (tf > 30 && x.measureText(R.nome).width > (foto ? fx - M - 40 : W - 2 * M)) x.font = `700 ${--tf}px ${S}`;
   T("COMPOSIÇÃO QUÍMICA (FRX)", M, 72, "700 26px", "left", SO);
   T(R.nome, M, 140, `700 ${tf}px`, "left", INK, S);
   T("Gerado em " + quando, M, 184, "400 26px", "left", SO);
@@ -161,15 +152,6 @@ function desenhar() {
     x.lineWidth = 5;
     x.strokeStyle = INK;
     x.strokeRect(fx, fy, lado, lado);
-  }
-  if (marca) {
-    if (foto) {
-      x.fillStyle = "#fff"; // apaga as linhas de grade atrás da logo
-      x.fillRect(lx - 20, ly - 10, lm + 40, lh + 20);
-    }
-    x.filter = "invert(1)";
-    x.drawImage(marca, lx, ly, lm, lh);
-    x.filter = "none";
   }
   const semAu = R.an.some((d) => d.a === "Au" && !d.ok && !d.art);
   if (R.filme)
