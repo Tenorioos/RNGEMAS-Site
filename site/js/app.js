@@ -90,6 +90,15 @@ $("novo").onclick = async () => {
   await mostrar();
   $("inicio").scrollIntoView();
 };
+function salvar(nome, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 $("png").onclick = () =>
   $("cv").toBlob((b) => salvar(R.nome.replace(/[^\p{L}\d._-]+/gu, "_") + "_composicao.png", b));
 $("troca").onclick = () => {
