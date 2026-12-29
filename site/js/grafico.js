@@ -169,6 +169,9 @@ function desenhar() {
     x.drawImage(marca, lx, ly, lm, lh);
     x.filter = "none";
   }
+  // Ouro medido e não detectado: dito na imagem, sem barra e sem teor
+  const semAu = R.an.some((d) => d.a === "Au" && !d.ok && !d.art);
+  if (semAu) T("Au: não detectado", M, 1196, "400 26px", "left", SO);
   if (R.filme)
     T(
       "Medida em modo filme fino: em rocha ou areia, os teores são apenas indicativos.",
@@ -180,15 +183,17 @@ function desenhar() {
     );
   cv.setAttribute(
     "aria-label",
-    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", "),
+    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", ") + (semAu ? ". Au: não detectado" : ""),
   );
   $("u-pct").setAttribute("aria-pressed", !pp);
   $("u-ppm").setAttribute("aria-pressed", pp);
   const m = E.txt ? "" : "Valores inventados, só para mostrar o formato. ",
     a = R.an.filter((d) => d.art).map((d) => d.a),
-    c = R.an.filter((d) => !d.ok && !d.art).map((d) => d.a);
+    c = R.an.filter((d) => !d.ok && !d.art && d.a !== "Au").map((d) => d.a);
   $("sub").textContent = m + `${n} ${n === 1 ? "elemento detectado" : "elementos detectados"}.`;
+  // A nota é só para quem opera: fica na página, nunca no canvas (PNG). O Au já está na imagem
   $("nota").textContent =
+    (a.length || c.length ? "Só nesta tela, não sai no PNG. " : "") +
     (a.length ? `Fora do gráfico por identificação improvável: ${a.join(", ")}. ` : "") +
     (c.length ? `Não detectados (abaixo de 3σ): ${c.join(", ")}.` : "");
 }
