@@ -79,22 +79,22 @@ function desenhar() {
     y1 = 1100,
     lado = 430,
     fx = W - M - lado,
-    fy = y0 + 6;
+    fy = 44,
+    lm = 150, // largura da logo; com foto, ela fica centralizada logo abaixo
+    lh = marca ? (lm * marca.height) / marca.width : 0,
+    lx = foto ? fx + (lado - lm) / 2 : W - M - lm,
+    ly = foto ? fy + lado + 28 : 40,
+    fim = foto ? ly + lh : 0;
   let xr = W - M,
     tf = 66;
   x.font = `700 ${tf}px ${S}`;
-  while (tf > 30 && x.measureText(R.nome).width > W - 2 * M - 190) x.font = `700 ${--tf}px ${S}`;
+  while (tf > 30 && x.measureText(R.nome).width > (foto ? fx - M - 40 : W - 2 * M - 210)) x.font = `700 ${--tf}px ${S}`;
   T("COMPOSIÇÃO QUÍMICA (FRX)", M, 72, "700 26px", "left", SO);
   T(R.nome, M, 140, `700 ${tf}px`, "left", INK, S);
   T("Gerado em " + quando, M, 184, "400 26px", "left", SO);
-  if (marca) {
-    x.filter = "invert(1)";
-    x.drawImage(marca, W - M - 128, 40, 128, (128 * marca.height) / marca.width);
-    x.filter = "none";
-  }
   const Y = (v) => y1 - ((y1 - y0) * v) / top,
     slot = () => (xr - L) / n;
-  if (foto && it.some((d, i) => L + (i + 1) * slot() > fx - 16 && Y(val(d)) - 50 < fy + lado + 16))
+  if (foto && it.some((d, i) => L + (i + 1) * slot() > fx - 16 && Y(val(d)) - 50 < fim + 16))
     xr = fx - 36;
   const bruto = top / 6,
     mg = 10 ** Math.floor(Math.log10(bruto)),
@@ -159,6 +159,15 @@ function desenhar() {
     x.lineWidth = 5;
     x.strokeStyle = INK;
     x.strokeRect(fx, fy, lado, lado);
+  }
+  if (marca) {
+    if (foto) {
+      x.fillStyle = "#fff"; // apaga as linhas de grade atrás da logo
+      x.fillRect(lx - 20, ly - 10, lm + 40, lh + 20);
+    }
+    x.filter = "invert(1)";
+    x.drawImage(marca, lx, ly, lm, lh);
+    x.filter = "none";
   }
   if (R.filme)
     T(
