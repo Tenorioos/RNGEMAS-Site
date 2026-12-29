@@ -43,6 +43,7 @@ document.fonts?.load &&
     () => {},
   );
 
+const RESSALVA_AU = "Au: leitura dentro da margem de erro, presença não confirmada.";
 function desenhar() {
   if (!R) return;
   const cv = $("cv"),
@@ -55,7 +56,8 @@ function desenhar() {
     S = F,
     INK = "#111111",
     SO = "#5a5a5a";
-  const it = R.an.filter((d) => d.ok && !d.art),
+  // O Au entra mesmo abaixo de 3σ, com a ressalva no rodapé da imagem
+  const it = R.an.filter((d) => (d.ok || d.a === "Au") && !d.art),
     pp = E.un === "ppm",
     val = (d) => (pp ? d.ppm : d.ppm / 1e4),
     rot = (d) => (pp ? fp(d.ppm) : pc(d.ppm / 1e4)),
@@ -169,9 +171,9 @@ function desenhar() {
     x.drawImage(marca, lx, ly, lm, lh);
     x.filter = "none";
   }
-  // Ouro medido e não detectado: dito na imagem, sem barra e sem teor
+  // Au abaixo de 3σ: a barra aparece, mas a imagem diz que não está confirmado
   const semAu = R.an.some((d) => d.a === "Au" && !d.ok && !d.art);
-  if (semAu) T("Au: não detectado", M, 1196, "400 26px", "left", SO);
+  if (semAu) T(RESSALVA_AU, M, 1196, "400 26px", "left", SO);
   if (R.filme)
     T(
       "Medida em modo filme fino: em rocha ou areia, os teores são apenas indicativos.",
@@ -183,14 +185,15 @@ function desenhar() {
     );
   cv.setAttribute(
     "aria-label",
-    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", ") + (semAu ? ". Au: não detectado" : ""),
+    "Composição química de " + R.nome + ": " + it.map((d) => d.a + " " + rot(d)).join(", ") + (semAu ? ". " + RESSALVA_AU : ""),
   );
   $("u-pct").setAttribute("aria-pressed", !pp);
   $("u-ppm").setAttribute("aria-pressed", pp);
   const m = E.txt ? "" : "Valores inventados, só para mostrar o formato. ",
     a = R.an.filter((d) => d.art).map((d) => d.a),
     c = R.an.filter((d) => !d.ok && !d.art && d.a !== "Au").map((d) => d.a);
-  $("sub").textContent = m + `${n} ${n === 1 ? "elemento detectado" : "elementos detectados"}.`;
+  const nd = it.filter((d) => d.ok).length;
+  $("sub").textContent = m + `${nd} ${nd === 1 ? "elemento detectado" : "elementos detectados"}.`;
   // A nota é só para quem opera: fica na página, nunca no canvas (PNG). O Au já está na imagem
   $("nota").textContent =
     (a.length || c.length ? "Só nesta tela, não sai no PNG. " : "") +
